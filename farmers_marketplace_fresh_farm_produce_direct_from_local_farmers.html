@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmers Marketplace | Fresh Farm Products Directly from Farmers to You</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            },
+            ivory: '#fafaf9',
+            charcoal: '#111827',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafaf9;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .page-section {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for cart & drawers */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-slate-800 antialiased selection:bg-forest-700 selection:text-white">
+
+  <!-- ==================== PERSISTENT TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- Left: Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none text-left">
+          <div class="w-10 h-10 rounded-xl bg-forest-700 group-hover:bg-forest-800 transition-colors flex items-center justify-center text-white shadow-sm">
+            <!-- Leaf SVG Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 block leading-none">Farmers</span>
+            <span class="font-semibold text-xs sm:text-sm tracking-wide text-forest-700 block leading-tight">Marketplace</span>
+          </div>
+        </button>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Home</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">About</button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Services</button>
+          <button onclick="navigateTo('products')" data-nav="products" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Products</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Contact</button>
+        </nav>
+
+        <!-- Right: Quick Search, Cart & Login/Sign Up -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Quick Search Toggle / Input -->
+          <div class="relative hidden sm:flex items-center">
+            <input
+              type="text"
+              id="navSearchInput"
+              placeholder="Search produce..."
+              onkeyup="handleNavSearch(event)"
+              class="w-36 lg:w-48 pl-9 pr-3 py-1.5 text-sm bg-slate-100 border border-transparent focus:border-forest-600 focus:bg-white rounded-full outline-none transition-all"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+
+          <!-- Mobile Search Icon Button -->
+          <button onclick="navigateTo('products'); setTimeout(() => document.getElementById('productSearchInput')?.focus(), 100)" class="sm:hidden p-2 rounded-full text-slate-600 hover:bg-slate-100" aria-label="Search Products">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+
+          <!-- Shopping Cart Button -->
+          <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 transition-colors" aria-label="Open Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+            </svg>
+            <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-forest-700 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Login / Sign Up Button -->
+          <button onclick="openAuthModal('login')" id="authHeaderBtn" class="px-3.5 sm:px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all whitespace-nowrap">
+            Login / Sign Up
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold">Home</button>
+        <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold">About</button>
+        <button onclick="navigateTo('services'); toggleMobileMenu()" data-nav="services" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold">Services</button>
+        <button onclick="navigateTo('products'); toggleMobileMenu()" data-nav="products" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold">Products</button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-grow">
+
+    <!-- ============================================================== -->
+    <!-- 1. HOME PAGE                                                   -->
+    <!-- ============================================================== -->
+    <section id="page-home" class="page-section">
+      <!-- Hero Section -->
+      <div class="bg-gradient-to-br from-forest-50 via-white to-emerald-50/60 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-100 text-forest-800 text-xs font-bold tracking-wide uppercase">
+                <span class="w-2 h-2 rounded-full bg-forest-600 animate-pulse"></span>
+                100% Farm-Direct Sierra Leone Produce
+              </div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                Fresh Farm Products <span class="text-forest-700">Directly from Farmers</span> to You
+              </h1>
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                We connect you directly with hardworking local farmers across Sierra Leone. Enjoy peak-freshness organic vegetables, tropical fruits, and staple grains at fair, transparent farm-gate prices.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button onclick="navigateTo('products')" class="px-7 py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                  Shop Now
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+                  </svg>
+                </button>
+                <button onclick="navigateTo('about')" class="px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base shadow-sm transition-all">
+                  Learn More
+                </button>
+              </div>
+              <!-- Carousel / Pagination indicator dots matching wireframe -->
+              <div class="flex items-center gap-2 pt-2">
+                <span class="w-6 h-2 rounded-full bg-forest-700"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="text-xs text-slate-500 ml-2 font-medium">Over 450+ verified partner farms</span>
+              </div>
+            </div>
+
+            <!-- Right Hero Imagery -->
+            <div class="lg:col-span-6 relative">
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-forest-100">
+                <img
+                  src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85"
+                  alt="Fresh harvested vegetables and fruits basket from local farms"
+                  onerror="handleImgError(this, 'Fresh Organic Harvest', '#15803d')"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+              </div>
+
+              <!-- Floating Freshness Badge -->
+              <div class="absolute -bottom-5 left-4 sm:left-6 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 flex items-center gap-3.5 max-w-xs">
+                <div class="w-12 h-12 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-forest-700 uppercase tracking-wider">Harvested Today</p>
+                  <p class="text-sm font-bold text-slate-900">Same-Day Farm Delivery</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Feature Strip (Matching Wireframe) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2 pt-10 pb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Pillar 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Fresh &amp; Organic Produce</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Naturally grown without harmful chemicals, harvested at peak ripeness.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Support Local Farmers</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Every order directly empowers rural farming families and communities.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Fair &amp; Transparent Prices</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Zero middleman markups—better earnings for growers and savings for you.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                <circle cx="17" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Fast &amp; Reliable Delivery</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Swift farm-to-doorstep logistics across Freetown and regional hubs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products Section (4 Cards matching Wireframe) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Seasonal Harvest</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Featured Products</h2>
+          </div>
+          <button onclick="navigateTo('products')" class="text-sm font-semibold text-forest-700 hover:text-forest-800 flex items-center gap-1.5 self-start sm:self-auto">
+            View All Produce
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="featuredProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Call-to-Action Banner: "Let's Grow Together" -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="bg-forest-800 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+          <div class="absolute right-0 top-0 -mt-12 -mr-12 w-64 h-64 rounded-full bg-forest-700/50 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-start sm:items-center gap-5">
+              <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0 text-emerald-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Let's Grow Together</h2>
+                <p class="text-forest-100 text-sm sm:text-base mt-1.5 max-w-xl">
+                  Join thousands of conscious buyers and local farmers building a sustainable, thriving food ecosystem across Sierra Leone.
+                </p>
+              </div>
+            </div>
+            <button onclick="navigateTo('products')" class="px-7 py-3.5 rounded-xl bg-white text-forest-900 hover:bg-forest-50 font-bold text-sm sm:text-base shadow-lg transition-all whitespace-nowrap shrink-0">
+              Explore Products
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 2. ABOUT PAGE                                                  -->
+    <!-- ============================================================== -->
+    <section id="page-about" class="page-section hidden">
+      <!-- Header Banner -->
+      <div class="bg-forest-900 text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Who We Are</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">About Us</h1>
+          <p class="text-forest-100 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+            Bridging the gap between rural harvests and urban tables with transparency, fairness, and technology.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+        <!-- About Us 2-Column Narrative & Image -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-lg bg-forest-50 text-forest-700 text-xs font-bold uppercase tracking-wider">Our Story</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              Connecting Local Farmers Directly with Communities &amp; Businesses
+            </h2>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              Farmers Marketplace was founded in Freetown with a clear purpose: to eliminate costly supply chain bottlenecks that underpay farmers and overcharge households. By giving small-holder growers direct digital access to buyers, restaurants, and families, we ensure fresher produce and fairer livelihoods.
+            </p>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              From fertile valleys in Bo and Kenema to coastal farms around the Western Area, every harvest listed on our platform is verified for quality, sustainability, and ethical pricing.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+              <div>
+                <p class="text-2xl font-extrabold text-forest-700">450+</p>
+                <p class="text-xs text-slate-500 font-medium">Local Farmers</p>
+              </div>
+              <div>
+                <p class="text-2xl font-extrabold text-forest-700">12k+</p>
+                <p class="text-xs text-slate-500 font-medium">Orders Delivered</p>
+              </div>
+              <div>
+                <p class="text-2xl font-extrabold text-forest-700">100%</p>
+                <p class="text-xs text-slate-500 font-medium">Direct Fair Trade</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-forest-100">
+              <img
+                src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=85"
+                alt="Farmers tending lush green crops in sunny agricultural fields"
+                onerror="handleImgError(this, 'Local Farm Partnership', '#166534')"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mission & Vision Side-by-Side Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Our Mission -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">Our Mission</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              To empower local farmers with direct market access, transparent pricing tools, and reliable logistics—delivering fresh, nutritious, and affordable farm produce to every household.
+            </p>
+          </div>
+
+          <!-- Our Vision -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-3">Our Vision</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              A self-sustaining, food-secure future across West Africa where agriculture is a prosperous, respected enterprise and fresh farm food is accessible to all.
+            </p>
+          </div>
+        </div>
+
+        <!-- Why Choose Us? (4 Cards matching wireframe) -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Our Promise</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Why Choose Us?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-forest-50/70 border border-forest-200/70 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 rounded-xl bg-forest-700 text-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">100% Authentic Produce</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Sourced directly from verified local farms with zero artificial preservatives.</p>
+            </div>
+
+            <div class="bg-forest-50/70 border border-forest-200/70 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 rounded-xl bg-forest-700 text-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z" />
+                </svg>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">Empowering Local Farmers</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Farmers retain up to 85% of the retail price, fueling rural economic growth.</p>
+            </div>
+
+            <div class="bg-forest-50/70 border border-forest-200/70 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 rounded-xl bg-forest-700 text-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+                </svg>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">Best Market Prices</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Honest, transparent farm-gate rates with clear unit weights and bulk discounts.</p>
+            </div>
+
+            <div class="bg-forest-50/70 border border-forest-200/70 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 rounded-xl bg-forest-700 text-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                </svg>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">Reliable Logistics</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Careful post-harvest handling and punctual doorstep delivery you can count on.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Banner (Matching Wireframe) -->
+        <div class="bg-gradient-to-r from-forest-800 to-forest-700 rounded-3xl p-8 sm:p-10 text-center text-white shadow-lg">
+          <p class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
+            “Stronger farmers, healthier communities, a better tomorrow.”
+          </p>
+          <button onclick="navigateTo('products')" class="mt-6 px-6 py-3 rounded-xl bg-white text-forest-800 hover:bg-forest-50 font-bold text-sm transition-all shadow">
+            Support Local Harvests Today
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 3. SERVICES PAGE                                               -->
+    <!-- ============================================================== -->
+    <section id="page-services" class="page-section hidden">
+      <!-- Header Banner -->
+      <div class="bg-forest-900 text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">End-to-End Solutions</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Our Services</h1>
+          <p class="text-forest-100 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+            We provide simple and effective solutions to help farmers and buyers connect, trade, and grow.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        <!-- Intro Banner with Agricultural Market Image -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="px-3 py-1 rounded-lg bg-forest-50 text-forest-700 text-xs font-bold uppercase">How We Help</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Modern Agricultural Commerce Built for Every Grower &amp; Buyer
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Whether you are a smallholder farmer looking to reach steady urban customers or a household, hotel, or grocer sourcing reliable fresh ingredients, our platform streamlines every step from harvest listing to doorstep delivery.
+            </p>
+            <div class="pt-2">
+              <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm shadow-sm transition-all">
+                Partner With Us
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden shadow-md aspect-[16/10] bg-forest-100">
+              <img
+                src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=85"
+                alt="Vibrant farmers market produce display"
+                onerror="handleImgError(this, 'Farmers Market Solutions', '#15803d')"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Service Cards/Rows matching wireframe icons & structure -->
+        <div class="space-y-5">
+          <!-- Service 1: Market Access -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-forest-300 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+              </svg>
+            </div>
+            <div class="flex-grow">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">1. Market Access</h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
+                Connecting farmers directly to households, restaurants, supermarkets, and bulk institutional buyers—eliminating post-harvest waste and expanding sales reach year-round.
+              </p>
+            </div>
+            <button onclick="navigateTo('products')" class="px-4 py-2 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold text-xs sm:text-sm shrink-0 transition-colors">
+              Browse Market →
+            </button>
+          </div>
+
+          <!-- Service 2: Real-Time Price Information -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-forest-300 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-5 5-4-4-3 3" />
+              </svg>
+            </div>
+            <div class="flex-grow">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">2. Real-Time Price Information</h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
+                Up-to-date daily market pricing benchmarks across regional districts so farmers price harvests competitively and buyers enjoy transparent, fair agricultural trade.
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">Updated Daily</span>
+          </div>
+
+          <!-- Service 3: Buyer–Seller Connection -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-forest-300 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div class="flex-grow">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">3. Buyer–Seller Connection</h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
+                Direct communication, verified farm profiles, and pre-harvest booking options that foster long-term trust between growers and repeat buyers.
+              </p>
+            </div>
+            <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold text-xs sm:text-sm shrink-0 transition-colors">
+              Join Network →
+            </button>
+          </div>
+
+          <!-- Service 4: Secure Payment -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-forest-300 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <div class="flex-grow">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">4. Secure Payment</h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
+                Safe, escrow-protected digital, card, and mobile money payments (Orange Money &amp; Africell Money) ensuring farmers are paid promptly upon delivery confirmation.
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold shrink-0">100% Protected</span>
+          </div>
+
+          <!-- Service 5: Delivery Support -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-forest-300 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                <circle cx="17" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" />
+              </svg>
+            </div>
+            <div class="flex-grow">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">5. Delivery Support</h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
+                Coordinated farm-gate pickup, quality sorting, and scheduled doorstep delivery across Freetown and major provincial towns so produce arrives crisp and undamaged.
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-700 text-xs font-bold shrink-0">Same-Day Routes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 4. PRODUCTS PAGE                                               -->
+    <!-- ============================================================== -->
+    <section id="page-products" class="page-section hidden">
+      <!-- Header Banner with Search Bar (matching wireframe) -->
+      <div class="bg-forest-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 class="text-3xl sm:text-4xl font-extrabold">Our Products</h1>
+          <p class="text-forest-100 max-w-xl mx-auto mt-2 text-sm sm:text-base">
+            Browse fresh and quality farm products directly from local farmers
+          </p>
+
+          <!-- Search Input Bar -->
+          <div class="max-w-xl mx-auto mt-6 relative">
+            <input
+              type="text"
+              id="productSearchInput"
+              oninput="filterProducts()"
+              placeholder="Search for products (e.g., Tomatoes, Cassava, Palm Oil, Bananas)..."
+              class="w-full pl-12 pr-24 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base shadow-lg focus:outline-none focus:ring-4 focus:ring-forest-500/40"
+            />
+            <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <button onclick="filterProducts()" class="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition-colors">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout: Left Sidebar + Right Product Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Filter Sidebar -->
+          <aside class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-7">
+            <!-- Categories Filter -->
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base pb-3 border-b border-slate-100">Categories</h3>
+              <div class="mt-3.5 space-y-2.5" id="categoryFilterGroup">
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="categoryFilter" value="All" checked onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">All Products</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="categoryFilter" value="Vegetables" onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">Vegetables</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="categoryFilter" value="Fruits" onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">Fruits</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="categoryFilter" value="Grains & Oils" onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">Grains &amp; Oils</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base pb-3 border-b border-slate-100">Price Range</h3>
+              <div class="mt-3.5 space-y-2.5" id="priceFilterGroup">
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="priceFilter" value="all" checked onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">All Prices</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="priceFilter" value="under10" onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">Under $10</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="priceFilter" value="10to25" onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">$10 – $25</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="priceFilter" value="over25" onchange="filterProducts()" class="w-4 h-4 text-forest-700 focus:ring-forest-600 border-slate-300" />
+                  <span class="text-sm font-medium text-slate-700 group-hover:text-forest-700">Over $25</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Reset Filters Button -->
+            <button onclick="resetProductFilters()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider transition-colors">
+              Reset Filters
+            </button>
+          </aside>
+
+          <!-- Right Product Grid -->
+          <div class="lg:col-span-9">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <p class="text-sm font-semibold text-slate-700">
+                Showing <span id="productCountLabel" class="text-forest-700 font-bold">8</span> products
+              </p>
+              <div class="flex items-center gap-2">
+                <label for="sortSelect" class="text-xs font-semibold text-slate-500">Sort by:</label>
+                <select id="sortSelect" onchange="filterProducts()" class="text-xs sm:text-sm bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-medium text-slate-700 focus:outline-none focus:border-forest-600">
+                  <option value="featured">Featured Harvest</option>
+                  <option value="priceLow">Price: Low to High</option>
+                  <option value="priceHigh">Price: High to Low</option>
+                  <option value="nameAsc">Name: A to Z</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Product Cards Container -->
+            <div id="allProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <!-- Rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty State when no products match filter -->
+            <div id="emptyProductsState" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200/80">
+              <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">No matching produce found</h3>
+              <p class="text-sm text-slate-500 mt-1">Try adjusting your category, price range, or search keyword.</p>
+              <button onclick="resetProductFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+                Clear All Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 5. CONTACT PAGE                                                -->
+    <!-- ============================================================== -->
+    <section id="page-contact" class="page-section hidden">
+      <!-- Header Banner -->
+      <div class="bg-forest-900 text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Support &amp; Inquiries</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Contact Us</h1>
+          <p class="text-forest-100 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+            We are here to help. Get in touch with us for any questions, feedback, or support.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-Column Contact Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Left Card: Get in Touch -->
+          <div class="lg:col-span-5 bg-forest-800 text-white rounded-3xl p-8 sm:p-10 shadow-lg flex flex-col justify-between">
+            <div class="space-y-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Direct Contact</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Get in Touch</h2>
+                <p class="text-forest-100 text-sm mt-2 leading-relaxed">
+                  Have questions about bulk orders, farmer onboarding, or delivery schedules? Reach our team anytime.
+                </p>
+              </div>
+
+              <div class="space-y-5 pt-2">
+                <!-- Address -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-emerald-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Address</p>
+                    <p class="text-sm sm:text-base font-medium mt-0.5">14 Siaka Stevens Street, Freetown, Sierra Leone</p>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-emerald-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Phone</p>
+                    <p class="text-sm sm:text-base font-medium mt-0.5">+232 76 123456</p>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-emerald-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Email</p>
+                    <p class="text-sm sm:text-base font-medium mt-0.5">info@farmersmarketplace.com</p>
+                  </div>
+                </div>
+
+                <!-- Working Hours -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-emerald-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Working Hours</p>
+                    <p class="text-sm sm:text-base font-medium mt-0.5">Mon – Sat: 8:00 AM – 6:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-white/15">
+              <p class="text-xs text-forest-200">
+                Farmers Marketplace Regional Hub • Serving Western Area, Bo, Kenema &amp; Makeni
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Card: Send Us a Message Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-sm">
+            <h2 class="text-2xl font-extrabold text-slate-900">Send Us a Message</h2>
+            <p class="text-sm text-slate-500 mt-1">Fill out the form below and our support team will respond within 24 hours.</p>
+
+            <!-- Confirmation Message Box (Replaces alert()) -->
+            <div id="contactSuccessBanner" class="hidden mt-6 p-4 rounded-2xl bg-forest-50 border border-forest-300 text-forest-900 flex items-start gap-3">
+              <svg class="w-5 h-5 text-forest-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              <div>
+                <p class="font-bold text-sm">Message Sent Successfully!</p>
+                <p class="text-xs text-forest-800 mt-0.5" id="contactSuccessDetail">Thank you for contacting Farmers Marketplace. We will get back to you shortly.</p>
+              </div>
+            </div>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="mt-6 space-y-5">
+              <div>
+                <label for="contactName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Full Name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  required
+                  placeholder="Enter your full name"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none text-sm transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="contactEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Email Address</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none text-sm transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="contactMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Message</label>
+                <textarea
+                  id="contactMessage"
+                  rows="5"
+                  required
+                  placeholder="How can we help you today?"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none text-sm transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm tracking-wide uppercase shadow-md hover:shadow-lg transition-all">
+                SEND US MESSAGE
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PERSISTENT 3-COLUMN FOOTER ==================== -->
+  <footer class="bg-charcoal text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        
+        <!-- Column 1: Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-forest-700 flex items-center justify-center text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <span class="font-extrabold text-lg text-white tracking-tight">Farmers Marketplace</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Fresh farm products directly from local farmers to your table. Supporting sustainable agriculture and fair trade across Sierra Leone.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-emerald-400 transition-colors">About Us</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-emerald-400 transition-colors">Services</button></li>
+            <li><button onclick="navigateTo('products')" class="hover:text-emerald-400 transition-colors">Product</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-emerald-400 transition-colors">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact Details -->
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+              </svg>
+              <span>+232 76 123456</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+              <span>Freetown, Sierra Leone</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+              </svg>
+              <span>info@farmersmarketplace.com</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 Farmers Marketplace. All rights reserved.</p>
+        <p>Fresh Harvests • Fair Trade • Freetown, Sierra Leone</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cart Header -->
+    <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-forest-50/60">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-forest-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="8" cy="21" r="1" />
+          <circle cx="19" cy="21" r="1" />
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+        </svg>
+        <h2 class="font-extrabold text-lg text-slate-900">Your Farm Basket</h2>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 transition-colors" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
+      <div class="flex items-center justify-between text-sm text-slate-600">
+        <span>Delivery (Freetown Hub)</span>
+        <span class="font-semibold text-forest-700">Free</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-extrabold text-slate-900">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button onclick="handleCheckout()" id="checkoutBtn" class="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition-all">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT QUICK-VIEW MODAL ==================== -->
+  <div id="productModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-[fadeIn_0.2s_ease-out]">
+      <div class="relative aspect-[16/10] bg-forest-100">
+        <img id="modalProductImg" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeProductModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <span id="modalProductCategory" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-forest-800/90 text-white text-xs font-bold"></span>
+      </div>
+      <div class="p-6 sm:p-7 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 id="modalProductName" class="text-2xl font-extrabold text-slate-900"></h3>
+            <p id="modalProductFarm" class="text-xs font-semibold text-forest-700 mt-0.5"></p>
+          </div>
+          <p id="modalProductPrice" class="text-xl font-extrabold text-forest-700"></p>
+        </div>
+        <p id="modalProductDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div class="pt-2 flex items-center gap-3">
+          <button id="modalAddToCartBtn" class="flex-grow py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow transition-all">
+            Add to Cart
+          </button>
+          <button onclick="closeProductModal()" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN / SIGN UP MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 p-1 bg-slate-100 rounded-xl mb-6 mt-2">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-sm font-bold transition-all bg-white text-slate-900 shadow-xs">
+          Login
+        </button>
+        <button id="tabSignupBtn" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-sm font-bold transition-all text-slate-600">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="buyer@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Password</label>
+          <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 outline-none text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow transition-all">
+          Login to Account
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" onsubmit="handleAuthSubmit(event, 'signup')" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Full Name</label>
+          <input type="text" id="signupName" required placeholder="Aminata Kamara" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Account Role</label>
+          <select id="signupRole" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 outline-none text-sm">
+            <option value="Buyer">Household / Business Buyer</option>
+            <option value="Farmer">Local Farmer / Producer</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Email Address</label>
+          <input type="email" required placeholder="aminata@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Create Password</label>
+          <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-forest-600 outline-none text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow transition-all">
+          Create Free Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // 1. PRODUCT CATALOG DATA (Matching Wireframe + Local Sierra Leone Staples)
+    const PRODUCTS = [
+      {
+        id: 'fresh-tomatoes',
+        name: 'Fresh Tomatoes',
+        category: 'Vegetables',
+        price: 8.50,
+        unit: 'per 2kg basket',
+        farm: 'Koinadugu Highland Farms',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=85',
+        description: 'Sun-ripened, juicy red vine tomatoes grown organically in rich highland soil. Ideal for fresh stews, salads, and sauces.'
+      },
+      {
+        id: 'cassava',
+        name: 'Cassava',
+        category: 'Vegetables',
+        price: 12.00,
+        unit: 'per 5kg sack',
+        farm: 'Bo Valley Growers Co-op',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1598512752271-33f913a5af13?auto=format&fit=crop&w=800&q=85',
+        description: 'Freshly harvested, starchy white cassava tubers cleaned and packed same-day. Ready for boiling, roasting, or gari preparation.'
+      },
+      {
+        id: 'sweet-bananas',
+        name: 'Sweet Bananas',
+        category: 'Fruits',
+        price: 6.50,
+        unit: 'per bunch (~2.5kg)',
+        farm: 'Kenema Orchard Collective',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=85',
+        description: 'Naturally sweet, creamy tropical bananas picked at peak maturity without artificial ripening agents.'
+      },
+      {
+        id: 'palm-oil',
+        name: 'Palm Oil',
+        category: 'Grains & Oils',
+        price: 18.00,
+        unit: 'per 2L bottle',
+        farm: 'Pujehun Heritage Press',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=85',
+        description: 'Pure, unrefined red palm oil traditionally cold-pressed from fresh oil palm fruit. Rich in natural beta-carotene and authentic flavor.'
+      },
+      {
+        id: 'maize-corn',
+        name: 'Maize (Corn)',
+        category: 'Grains & Oils',
+        price: 9.00,
+        unit: 'per 3kg bag',
+        farm: 'Makeni Plains Farmers',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=85',
+        description: 'Golden sweet maize harvested fresh from local fields. Delicious roasted, boiled, or milled into wholesome cornmeal.'
+      },
+      {
+        id: 'brown-rice',
+        name: 'Brown Rice',
+        category: 'Grains & Oils',
+        price: 26.00,
+        unit: 'per 10kg bag',
+        farm: 'Torma Bum Rice Fields',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=85',
+        description: 'Nutrient-dense, stone-free parboiled country brown rice cultivated along Sierra Leone’s fertile riverbanks.'
+      },
+      {
+        id: 'fresh-okra',
+        name: 'Fresh Okra',
+        category: 'Vegetables',
+        price: 7.50,
+        unit: 'per 1.5kg basket',
+        farm: 'Waterloo Green Farms',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=800&q=85',
+        description: 'Tender, crisp young green okra pods picked early morning for maximum freshness in traditional soups and stews.'
+      },
+      {
+        id: 'sweet-pineapples',
+        name: 'Sweet Pineapples',
+        category: 'Fruits',
+        price: 11.50,
+        unit: 'pack of 3 whole fruits',
+        farm: 'Port Loko Tropical Groves',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=800&q=85',
+        description: 'Fragrant, honey-sweet pineapples bursting with tropical juice. Hand-selected for golden color and aroma.'
+      }
+    ];
+
+    // 2. APPLICATION STATE
+    let currentPage = 'home';
+    let cart = [];
+
+    // 3. GUARANTEED IMAGE FALLBACK GENERATOR (SVG Data URI so broken images never occur)
+    function handleImgError(imgEl, labelText, bgColor = '#15803d') {
+      imgEl.onerror = null; // prevent infinite loop
+      const safeLabel = (labelText || 'Farm Produce').replace(/[<>&'"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgColor}"/>
+              <stop offset="100%" stop-color="#14532d"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g)"/>
+          <circle cx="400" cy="240" r="64" fill="rgba(255,255,255,0.14)"/>
+          <path d="M385 275 C385 225, 430 205, 445 195 C445 235, 425 275, 385 275 Z" fill="#bbf7d0"/>
+          <text x="400" y="355" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">${safeLabel}</text>
+          <text x="400" y="395" font-family="Inter, Arial, sans-serif" font-size="18" fill="#dcfce7" text-anchor="middle">Farmers Marketplace • Fresh Harvest</text>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    // 4. SPA ROUTING / NAVIGATION
+    function navigateTo(pageId) {
+      currentPage = pageId;
+
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.add('hidden');
+      });
+
+      // Show target page
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // Update Desktop & Mobile Active Nav Styling
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-forest-50', 'text-forest-800');
+          btn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-forest-50', 'text-forest-800');
+          btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-forest-50', 'text-forest-800');
+          btn.classList.remove('text-slate-700');
+        } else {
+          btn.classList.remove('bg-forest-50', 'text-forest-800');
+          btn.classList.add('text-slate-700');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function handleNavSearch(event) {
+      const query = event.target.value;
+      if (event.key === 'Enter' || currentPage === 'products') {
+        if (currentPage !== 'products') {
+          navigateTo('products');
+        }
+        const prodSearch = document.getElementById('productSearchInput');
+        if (prodSearch) {
+          prodSearch.value = query;
+          filterProducts();
+        }
+      }
+    }
+
+    // 5. PRODUCT CARD RENDERING
+    function createProductCardHTML(product) {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col group">
+          <div onclick="openProductModal('${product.id}')" class="relative aspect-[4/3] bg-forest-50 overflow-hidden cursor-pointer">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="handleImgError(this, '${product.name}', '#15803d')"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs text-forest-800 text-[11px] font-bold shadow-xs">
+              ${product.category}
+            </span>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 onclick="openProductModal('${product.id}')" class="font-bold text-slate-900 text-base sm:text-lg hover:text-forest-700 cursor-pointer transition-colors">
+                  ${product.name}
+                </h3>
+                <span class="font-extrabold text-forest-700 text-base sm:text-lg whitespace-nowrap">
+                  $${product.price.toFixed(2)}
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${product.unit}</p>
+              <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>
+                ${product.farm}
+              </p>
+            </div>
+            <button
+              onclick="addToCart('${product.id}')"
+              class="w-full py-2.5 px-4 rounded-xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white font-semibold text-sm shadow-xs transition-all flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeaturedProducts() {
+      const grid = document.getElementById('featuredProductsGrid');
+      if (!grid) return;
+      const featured = PRODUCTS.filter(p => p.featured).slice(0, 4);
+      grid.innerHTML = featured.map(createProductCardHTML).join('');
+    }
+
+    // 6. PRODUCTS PAGE FILTERING & SORTING
+    function filterProducts() {
+      const searchVal = (document.getElementById('productSearchInput')?.value || '').trim().toLowerCase();
+      const categoryVal = document.querySelector('input[name="categoryFilter"]:checked')?.value || 'All';
+      const priceVal = document.querySelector('input[name="priceFilter"]:checked')?.value || 'all';
+      const sortVal = document.getElementById('sortSelect')?.value || 'featured';
+
+      let filtered = PRODUCTS.filter(item => {
+        // Search query check
+        const matchesSearch =
+          item.name.toLowerCase().includes(searchVal) ||
+          item.category.toLowerCase().includes(searchVal) ||
+          item.farm.toLowerCase().includes(searchVal);
+
+        // Category check
+        const matchesCategory = categoryVal === 'All' || item.category === categoryVal;
+
+        // Price check
+        let matchesPrice = true;
+        if (priceVal === 'under10') matchesPrice = item.price < 10;
+        else if (priceVal === '10to25') matchesPrice = item.price >= 10 && item.price <= 25;
+        else if (priceVal === 'over25') matchesPrice = item.price > 25;
+
+        return matchesSearch && matchesCategory && matchesPrice;
+      });
+
+      // Sorting
+      if (sortVal === 'priceLow') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'priceHigh') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'nameAsc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      const grid = document.getElementById('allProductsGrid');
+      const emptyState = document.getElementById('emptyProductsState');
+      const countLabel = document.getElementById('productCountLabel');
+
+      if (countLabel) countLabel.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(createProductCardHTML).join('');
+      }
+    }
+
+    function resetProductFilters() {
+      const searchInput = document.getElementById('productSearchInput');
+      if (searchInput) searchInput.value = '';
+      const navSearch = document.getElementById('navSearchInput');
+      if (navSearch) navSearch.value = '';
+
+      const allCat = document.querySelector('input[name="categoryFilter"][value="All"]');
+      if (allCat) allCat.checked = true;
+
+      const allPrice = document.querySelector('input[name="priceFilter"][value="all"]');
+      if (allPrice) allPrice.checked = true;
+
+      const sortSelect = document.getElementById('sortSelect');
+      if (sortSelect) sortSelect.value = 'featured';
+
+      filterProducts();
+    }
+
+    // 7. SHOPPING CART MANAGEMENT
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added ${product.name} to your basket`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      if (badge) badge.textContent = totalItems;
+      if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+              </svg>
+            </div>
+            <p class="font-bold text-slate-900">Your farm basket is empty</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs">Explore fresh vegetables, fruits, and grains harvested directly by local farmers.</p>
+            <button onclick="toggleCartDrawer(false); navigateTo('products')" class="mt-5 px-5 py-2.5 rounded-xl bg-forest-700 text-white text-xs font-bold hover:bg-forest-800 transition-colors">
+              Browse Produce
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-4 bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs">
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            onerror="handleImgError(this, '${item.name}', '#15803d')"
+            class="w-16 h-16 rounded-xl object-cover bg-forest-50 shrink-0"
+          />
+          <div class="flex-grow min-w-0">
+            <h4 class="font-bold text-slate-900 text-sm truncate">${item.name}</h4>
+            <p class="text-xs text-slate-500">$${item.price.toFixed(2)} • ${item.unit}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">−</button>
+              <span class="text-xs font-bold text-slate-900 w-5 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">+</button>
+            </div>
+          </div>
+          <div class="text-right flex flex-col items-end justify-between self-stretch">
+            <button onclick="removeFromCart('${item.id}')" class="text-slate-400 hover:text-red-600 p-1" aria-label="Remove item">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <span class="font-extrabold text-sm text-slate-900">$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) return;
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer(false);
+      showToast(`Order confirmed (${count} items • $${total.toFixed(2)})! Our farm courier will contact you shortly.`);
+    }
+
+    // 8. PRODUCT QUICK-VIEW MODAL
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const img = document.getElementById('modalProductImg');
+      img.src = product.image;
+      img.alt = product.name;
+      img.onerror = () => handleImgError(img, product.name, '#15803d');
+
+      document.getElementById('modalProductCategory').textContent = product.category;
+      document.getElementById('modalProductName').textContent = product.name;
+      document.getElementById('modalProductFarm').textContent = `Grown by ${product.farm} • ${product.unit}`;
+      document.getElementById('modalProductPrice').textContent = `$${product.price.toFixed(2)}`;
+      document.getElementById('modalProductDesc').textContent = product.description;
+
+      const addBtn = document.getElementById('modalAddToCartBtn');
+      addBtn.onclick = () => {
+        addToCart(product.id);
+        closeProductModal();
+      };
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 9. AUTH MODAL (LOGIN / SIGN UP)
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const loginTab = document.getElementById('tabLoginBtn');
+      const signupTab = document.getElementById('tabSignupBtn');
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+
+      if (tab === 'login') {
+        loginTab.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        loginTab.classList.remove('text-slate-600');
+        signupTab.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        signupTab.classList.add('text-slate-600');
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      } else {
+        signupTab.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        signupTab.classList.remove('text-slate-600');
+        loginTab.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        loginTab.classList.add('text-slate-600');
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+    }
+
+    function handleAuthSubmit(event, mode) {
+      event.preventDefault();
+      let displayName = 'Member';
+      if (mode === 'login') {
+        const email = document.getElementById('loginEmail').value;
+        displayName = email.split('@')[0];
+      } else {
+        displayName = document.getElementById('signupName').value.split(' ')[0];
+      }
+
+      const headerBtn = document.getElementById('authHeaderBtn');
+      if (headerBtn) {
+        headerBtn.textContent = `Hi, ${displayName}`;
+      }
+      closeAuthModal();
+      showToast(mode === 'login' ? `Welcome back, ${displayName}!` : `Account created! Welcome to Farmers Marketplace, ${displayName}.`);
+    }
+
+    // 10. CONTACT FORM SUBMISSION
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+
+      const banner = document.getElementById('contactSuccessBanner');
+      const detail = document.getElementById('contactSuccessDetail');
+      detail.textContent = `Thank you, ${name}! We have received your inquiry and sent a confirmation to ${email}.`;
+      banner.classList.remove('hidden');
+
+      event.target.reset();
+      showToast('Your message has been sent to our support team!');
+    }
+
+    // 11. NON-INTRUSIVE TOAST NOTIFICATION
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-medium max-w-sm animate-[fadeIn_0.2s_ease-out]';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // 12. INITIALIZE APP ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedProducts();
+      filterProducts();
+      updateCartUI();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
